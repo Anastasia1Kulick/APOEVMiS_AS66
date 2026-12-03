@@ -1,0 +1,37 @@
+Windows COFF: disassembly of both macro expansions
+
+/tmp/lab3_revision_build/remove.obj:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <remove_spaces>:
+       0: 4d 31 c0                     	xor	r8, r8
+       3: 4d 31 c9                     	xor	r9, r9
+       6: 49 39 d0                     	cmp	r8, rdx
+       9: 73 16                        	jae	0x21 <remove_spaces+0x21>
+       b: 46 8a 14 01                  	mov	r10b, byte ptr [rcx + r8]
+       f: 49 ff c0                     	inc	r8
+      12: 41 80 fa 20                  	cmp	r10b, 0x20
+      16: 74 ee                        	je	0x6 <remove_spaces+0x6>
+      18: 46 88 14 09                  	mov	byte ptr [rcx + r9], r10b
+      1c: 49 ff c1                     	inc	r9
+      1f: eb e5                        	jmp	0x6 <remove_spaces+0x6>
+      21: 4c 89 c8                     	mov	rax, r9
+      24: c3                           	ret
+      25: 66 2e 0f 1f 84 00 00 00 00 00	nop	word ptr cs:[rax + rax]
+      2f: 90                           	nop
+
+0000000000000030 <remove_spaces_second>:
+      30: 4d 31 c0                     	xor	r8, r8
+      33: 4d 31 c9                     	xor	r9, r9
+      36: 49 39 d0                     	cmp	r8, rdx
+      39: 73 16                        	jae	0x51 <remove_spaces_second+0x21>
+      3b: 46 8a 14 01                  	mov	r10b, byte ptr [rcx + r8]
+      3f: 49 ff c0                     	inc	r8
+      42: 41 80 fa 20                  	cmp	r10b, 0x20
+      46: 74 ee                        	je	0x36 <remove_spaces_second+0x6>
+      48: 46 88 14 09                  	mov	byte ptr [rcx + r9], r10b
+      4c: 49 ff c1                     	inc	r9
+      4f: eb e5                        	jmp	0x36 <remove_spaces_second+0x6>
+      51: 4c 89 c8                     	mov	rax, r9
+      54: c3                           	ret
