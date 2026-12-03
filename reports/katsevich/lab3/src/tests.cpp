@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-using Function = std::size_t (*)(char*, std::size_t);
+using Function = decltype(&remove_spaces);
 
 bool check(Function function, const std::string& input, const std::string& expected,
            const std::string& label) {

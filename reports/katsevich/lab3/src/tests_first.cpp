@@ -1,9 +1,10 @@
+#include "remove_spaces.h"
 #include <cstddef>
 #include <iostream>
 #include <string>
 
 // Возвращает новую длину; меняет только первые length байтов массива.
-extern "C" std::size_t remove_spaces(char* data, std::size_t length);
+
 
 int main() {
     std::string input = "a b";

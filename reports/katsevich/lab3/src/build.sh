@@ -1,14 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
-    printf '%s\n' 'Ошибка: требуется macOS на Apple Silicon (arm64).' >&2
+if [[ "$(uname -s)" != Linux || "$(uname -m)" != x86_64 ]]; then
+    echo 'This verification script requires Linux x86-64.' >&2
     exit 1
 fi
 mkdir -p build
-flags=(-std=c++17 -Wall -Wextra -Wpedantic -O2)
-clang++ "${flags[@]}" main.cpp remove_spaces.S -o build/lab3
-clang++ "${flags[@]}" tests.cpp remove_spaces.S -o build/tests
-printf '%s\n' 'Сборка завершена: build/lab3, build/tests'
-./build/tests
-python3 test_cli.py ./build/lab3
+flags=(-std=c++17 -O2 -Wall -Wextra -DLAB3_TEST_WINDOWS_ABI)
+for name in main tests tests_first; do
+    g++ "${flags[@]}" "$name.cpp" remove_spaces.S -o "build/$name"
+done
+build/tests_first
+build/tests
+python3 test_cli.py ./build/main

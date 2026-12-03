@@ -1,5 +1,5 @@
-$ ./build.sh
-Сборка завершена: build/lab3, build/tests
+Host: Linux x86_64; Microsoft x64 ABI through ms_abi. Not a Windows runtime test.
+PASS: a b -> ab
 PASS first expansion: null with zero length
 PASS first expansion: one space
 PASS first expansion: empty

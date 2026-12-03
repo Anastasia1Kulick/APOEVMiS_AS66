@@ -1,4 +1,4 @@
-$ ./build/tests_sanitized (address and undefined behavior sanitizers)
+Linux host; GCC ASan and UBSan, C++ harness only (assembly instructions not instrumented).
 PASS first expansion: null with zero length
 PASS first expansion: one space
 PASS first expansion: empty

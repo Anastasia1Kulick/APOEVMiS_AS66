@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Проверяет реальный ввод/вывод готовой программы без оболочки."""
+import os
 import subprocess
 import sys
 
-exe = sys.argv[1] if len(sys.argv) > 1 else "./build/lab3"
+exe = sys.argv[1] if len(sys.argv) > 1 else "./build/lab3.exe" if os.name == "nt" else "./build/lab3"
 prompt = "Введите строку: ".encode()
 prefix = "Результат: ".encode()
 cases = [
@@ -20,7 +21,7 @@ cases = [
 for name, input_bytes, expected in cases:
     result = subprocess.run([exe], input=input_bytes, capture_output=True, check=False)
     actual = prompt + prefix + expected + b"\n"
-    if result.returncode != 0 or result.stderr or result.stdout != actual:
+    if result.returncode != 0 or result.stderr or result.stdout.replace(b"\r\n", b"\n") != actual:
         print(f"FAIL CLI: {name}: exit={result.returncode}, stdout={result.stdout!r}, stderr={result.stderr!r}")
         sys.exit(1)
     print(f"PASS CLI: {name}")
